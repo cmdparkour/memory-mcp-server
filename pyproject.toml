@@ -1,0 +1,45 @@
+[project]
+name = "memory-mcp-server"
+version = "0.2.0"
+description = "Universal personal memory system for AI assistants — MCP server with local vector search, works with Claude, Cursor, Windsurf, Cline, OpenCode, and more."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Memory MCP Contributors"},
+]
+keywords = ["mcp", "memory", "ai", "assistant", "vector-search", "personal-memory"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "lancedb>=0.15.0",
+    "fastembed>=0.4.0",
+    "pydantic>=2.0",
+    "pyarrow>=17.0",
+    "click>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/memory-mcp/memory-mcp-server"
+Repository = "https://github.com/memory-mcp/memory-mcp-server"
+Issues = "https://github.com/memory-mcp/memory-mcp-server/issues"
+
+[project.scripts]
+memory-mcp = "memory_mcp.server:main"
+memory-mcp-setup = "memory_mcp.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/memory_mcp"]
